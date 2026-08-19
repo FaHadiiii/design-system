@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Starline Design System (Obsidian Starline) Core CSS
+   ========================================================================== */
+
+@import "../../tokens/tokens.css";
+
+/* Base & Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   920px Precision Layout Matrix
+   -------------------------------------------------------------------------- */
+.page {
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.content-frame {
+  position: relative;
+  max-width: var(--content-max-width, 920px);
+  margin: 0 auto;
+}
+
+.content-side-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-line);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.content-side-line.left {
+  left: 0;
+}
+
+.content-side-line.right {
+  right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Section Framing & Hairlines
+   -------------------------------------------------------------------------- */
+.grid-section {
+  position: relative;
+}
+
+.grid-h-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border-line);
+  pointer-events: none;
+}
+
+.grid-h-line.top {
+  top: 0;
+}
+
+.grid-h-line.bottom {
+  bottom: 0;
+}
+
+.grid-section .corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.grid-section .corner.tl {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+
+.grid-section .corner.tr {
+  right: 0;
+  top: 0;
+  transform: translate(50%, -50%);
+}
+
+.section-panel {
+  position: relative;
+  padding: clamp(64px, 10vh, 96px) clamp(14px, 3vw, 32px);
+}
+
+.panel-star-row {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel-star-row .star-pos {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+/* --------------------------------------------------------------------------
+   Typography Elements
+   -------------------------------------------------------------------------- */
+.headline {
+  font-family: var(--font-display);
+  color: var(--text);
+  font-size: clamp(28px, 6.2vw, 80px);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  font-weight: 400;
+}
+
+.section-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.5vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-top: 10px;
+  color: var(--text);
+}
+
+.section-sub {
+  max-width: 600px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 15px;
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Hairline Matrix Cells (Zero-Gap 1px Borders)
+   -------------------------------------------------------------------------- */
+.cells-grid {
+  display: grid;
+  margin-top: 36px;
+  border-right: 1px solid var(--border-card);
+  border-bottom: 1px solid var(--border-card);
+}
+
+.cells-grid.c3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cells-grid.c2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cells-grid .cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 1px solid var(--border-card);
+  border-left: 1px solid var(--border-card);
+  padding: 24px;
+  background: transparent;
+  transition: background 0.25s ease;
+}
+
+.cells-grid .cell:hover {
+  background: var(--surface-hover);
+}
+
+.cells-grid .cell h3 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-top: 14px;
+  color: var(--text);
+}
+
+.cells-grid .cell p {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & Interactive Pills
+   -------------------------------------------------------------------------- */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(13.5px, 1.5vw, 14.5px);
+  padding: clamp(11px, 1.6vh, 13px) clamp(22px, 3vw, 28px);
+  border-radius: 999px;
+  border: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 0 22px rgba(255, 255, 255, 0.32),
+    0 0 44px rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 0 28px rgba(255, 255, 255, 0.45),
+    0 0 60px rgba(255, 255, 255, 0.2);
+}
+
+.trust-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--trust-bg);
+  border: 1px solid var(--trust-border);
+  border-radius: 999px;
+  padding: 4px 14px 4px 6px;
+}
+
+.trust-pill {
+  font-size: 13px;
+  color: var(--trust-text);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

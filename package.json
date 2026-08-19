@@ -1,0 +1,40 @@
+{
+  "name": "@fahadi/starline-ui",
+  "version": "1.0.0",
+  "description": "Obsidian Starline: A Retro-Mechanical Precision Grid Design System for Modern Web & Engineering Interfaces",
+  "author": "FaHadiiii",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "tokens",
+    "src/styles",
+    "DESIGN_SYSTEM_SPEC.md",
+    "README.md"
+  ],
+  "keywords": [
+    "design-system",
+    "retro-mechanical",
+    "cyberpunk",
+    "grid",
+    "gridstar",
+    "astroid-stars",
+    "obsidian",
+    "react",
+    "tailwindcss",
+    "ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FaHadiiii/design-system.git"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc"
+  }
+}

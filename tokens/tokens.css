@@ -1,0 +1,48 @@
+/**
+ * Starline Design System (Obsidian Starline) Tokens
+ * https://github.com/FaHadiiii/design-system
+ */
+
+:root {
+  /* Surfaces & Canvas */
+  --bg: #000000;
+  --bg-subtle: #080808;
+  --surface-card: #0d0d0e;
+  --surface-hover: #141416;
+
+  /* Typography */
+  --text: #ffffff;
+  --text-muted: #8e8e8e;
+  --text-sub: #d0d0d0;
+  --text-dim: #52525b;
+
+  /* Hairlines & Grid Boundaries */
+  --border-line: rgba(255, 255, 255, 0.1);
+  --border-card: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(255, 255, 255, 0.35);
+
+  /* Intersection Stars & Masks */
+  --star-color: #ffffff;
+  --star-mask: #000000;
+  --star-size: 10.5px;
+
+  /* Terminal & Code Accents */
+  --term-user: #7ee787;
+  --term-sym: #e76c43;
+  --term-cmd: #ffffff;
+  --term-out: #8e8e8e;
+  --term-blue: #58a6ff;
+
+  /* Trust Badges & Interactive */
+  --trust-bg: #28282a;
+  --trust-border: rgba(255, 255, 255, 0.4);
+  --trust-text: #c4c2c3;
+
+  /* Font Stacks */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "BubbledotICG-FinePos", "Geist Pixel Circle", monospace;
+  --font-mono: "SF Mono", ui-monospace, "Menlo", "Consolas", monospace;
+
+  /* Layout Constraints */
+  --content-max-width: 920px;
+}
